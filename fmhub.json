@@ -5,7 +5,7 @@
     "generative"
   ],
   "play": "https://joakimeriksson.github.io/fm1-emu/",
-  "cheat": "https://github.com/jaak-stjaaques/drum-machine/blob/main/docs/OPERATOR-MANUAL.md",
+  "cheat": "https://github.com/jaak-stjaaques/Clepsydra/blob/main/docs/OPERATOR-MANUAL.md",
   "image": "docs/screenshots/home.png",
   "color": "#62CAE0",
   "sounds": "presets"
