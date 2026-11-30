@@ -1,0 +1,45 @@
+# CLEPSYDRA tour: PLAY, the regime keys (and a mute), FLOOD / STILL / HUSH held, SHAKE, OFFSET by OCT, the VALVE,
+# SPRAY on and off, REC freezes and thaws, a new drum (hold EDIT), SAVE, another kit, a MIDI note by hand, STOP
+300 btn 12
+1500 keys 0x2
+1550 keys 0
+2000 keys 0x10
+2050 keys 0
+2500 keys 0x10
+2550 keys 0
+3000 keys 0x1000000
+4000 keys 0
+4200 keys 0x2000000
+5000 keys 0
+5200 keys 0x4000000
+6000 keys 0
+6200 btn 3
+6400 btndown 3
+7300 btnup 3
+7500 btn 1
+7600 btn 1
+7700 btn 0
+8000 btn 4
+8100 btn 4
+8200 enc 2 -3
+8300 enc 4 10
+12000 btn 10
+12100 btn 10
+12200 enc 2 10
+12300 btn 10
+13000 btn 13
+18000 btn 13
+19000 btn 6
+19100 btndown 6
+19600 btnup 6
+20000 btn 9
+20500 enc 6 3
+21000 midi 0x90 60 100
+21050 midi 0x80 60 0
+21500 btn 5
+21600 btn 5
+22000 btn 7
+22100 enc 3 2
+22500 btn 12
+23000 shot
+24000 end

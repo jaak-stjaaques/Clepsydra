@@ -1,0 +1,21 @@
+# The screenshots of docs/screenshots: tests/run_host.sh tests/scripts/shots.txt (CLEPSYDRA)
+# boot 900, home 6050, seq 7000, edit 8000, env (the valve opening) 10500, lfo 11200, arp 11800, fx 12400, glo 13000
+2000 btn 12
+900 shot
+6050 shot
+6100 btn 11
+7000 shot
+7100 btn 6
+8000 shot
+8100 btn 4
+8200 btn 4
+10500 shot
+10600 btn 5
+11200 shot
+11300 btn 10
+11800 shot
+11900 btn 2
+12400 shot
+12500 btn 7
+13000 shot
+13500 end

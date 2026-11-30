@@ -1,0 +1,12 @@
+{
+  "what": "A drum machine of six dripping taps. Each drips by the logistic map of chaos physics: turn its FLOW and the drum goes from straight time to swing, to a four-drop groove, to chaos, and always keeps its pulse. REC freezes the last bars into a loop. Eleven synthesised drums, rolls, a build-up valve, a tide.",
+  "kinds": [
+    "drums",
+    "generative"
+  ],
+  "play": "https://joakimeriksson.github.io/fm1-emu/",
+  "cheat": "https://github.com/jaak-stjaaques/drum-machine/blob/main/docs/OPERATOR-MANUAL.md",
+  "image": "docs/screenshots/home.png",
+  "color": "#62CAE0",
+  "sounds": "presets"
+}
