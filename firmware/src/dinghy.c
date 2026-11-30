@@ -574,11 +574,11 @@ static void draw_taps_pic(uint32_t now)
         if (t->mute) { cv_line(x - 4, 1, x + 4, 9, C_OFF); cv_line(x - 4, 9, x + 4, 1, C_OFF); }
         cv_rect(x - 14, 41, 29, 1, live ? C_WATER_DIM : C_GRAPH);   /* the pool */
         uint32_t age = now - drop_at[k];
-        if (live && drop_at[k] && age < 160u) {   /* falling */
-            int32_t y = 11 + (int32_t)(age * age) * 26 / (160 * 160);
-            cv_drop(x, y, 2 + drop_vel[k] / 50, C_WATER);
-        } else if (live && drop_at[k] && age < 560u) {   /* the rings it made */
-            int32_t a = (int32_t)age - 160, r = 3 + a / 28;
+        if (live && drop_at[k] && age < 200u) {   /* falling */
+            int32_t y = 13 + (int32_t)(age * age) * 24 / (200 * 200);
+            cv_drop(x, y, 2 + drop_vel[k] / 45, C_WATER);
+        } else if (live && drop_at[k] && age < 600u) {   /* the rings it made */
+            int32_t a = (int32_t)age - 200, r = 3 + a / 26;
             cv_ripple(x, 41, r, r / 4 + 1, a < 200 ? C_WATER : C_WATER_DIM);
             if (a > 120) cv_ripple(x, 41, r / 2, r / 8 + 1, C_WATER_DIM);
         } else if (live) cv_disc(x, 11, 1, C_WATER_DIM);   /* a drop growing */
