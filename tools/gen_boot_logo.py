@@ -56,6 +56,8 @@ def drop(x, y, r, c):
 
 y0, y1 = foot + 12, 158
 rows = 14
+POOL = 64                               # the drops stay inside the outer ring of the pool (70)
+cloud = []
 for i in range(rows):
     t = i / (rows - 1)
     y = y0 + (y1 - y0) * t
@@ -71,9 +73,16 @@ for i in range(rows):
     seen = sorted(seen)
     if len(seen) > 9:
         seen = [seen[round(j * (len(seen) - 1) / 8)] for j in range(9)]
+    cloud.append((t, y, seen))
+# the first drop (the single stream) right under the pot's hole; the widest left and right drops the same distance
+# from it, inside the pool
+s0 = cloud[0][2][0]
+lo = min(v for _, _, seen in cloud for v in seen)
+hi = max(v for _, _, seen in cloud for v in seen)
+for t, y, seen in cloud:
     size = 3.2 - 1.5 * t
-    for s in seen:
-        px = cx + (s - 0.62) * 150
+    for v in seen:
+        px = cx + ((v - s0) / (s0 - lo) * POOL if v < s0 else (v - s0) / (hi - s0) * POOL)
         a = 1.0 if len(seen) < 9 else 0.75
         drop(px, y, size, mix(WATER, a))
 
