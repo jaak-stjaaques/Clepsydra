@@ -42,7 +42,7 @@ longer is bigger**: it plays louder (SIZE).
 
 [Read the operator manual](docs/OPERATOR-MANUAL.md) · [Credits and licenses](LICENSING.md) · [Changelog](CHANGELOG.md)
 
-**Version 0.1** builds as `clepsydra.fwsc` (a tagged release: `clepsydra-0.1.fwsc`). The host tests pass. It has **not
+**Version 0.1.1** builds as `clepsydra.fwsc` (a tagged release: `clepsydra-0.1.1.fwsc`). The host tests pass. It has **not
 yet been installed on a physical FM‑1**.
 
 ## Build

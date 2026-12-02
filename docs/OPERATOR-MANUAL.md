@@ -1,6 +1,6 @@
 # CLEPSYDRA operator manual
 
-CLEPSYDRA 0.1 for the M‑VAVE FM‑1. Six dripping taps, eleven drums, percussion only.
+CLEPSYDRA 0.1.1 for the M‑VAVE FM‑1. Six dripping taps, eleven drums, percussion only.
 
 ## The idea in one minute
 
@@ -87,8 +87,16 @@ S  W  4  C  S  W  4  C  ...                                         FLOOD  STILL
 | **F#5 STILL** (hold) | Every tap drips STEADY: everything straight, for a moment |
 | **G5 HUSH** (hold) | Only the selected tap is heard |
 
-Each tap's key **glows** at its regime and **lights up as it drips**: the keybed shows the whole rhythm. Pressing a
-tap's key also selects it. The keys set FLOW to those four places; KNOB 1 on HOME or SEQ goes anywhere in between.
+**The lights.** Each tap's four keys fade from left to right: STEADY the brightest, then SWING, FOUR, and CHAOS the
+faintest. So the start of every tap is easy to find, even with everything muted: it is the bright key after the
+faint one.
+
+- The key the tap is set to **lights up at every drop** (stopped: it stays lit), so the keybed shows the whole rhythm.
+- A **muted** tap's key goes **dark**: you still see where it was. Press it to bring the tap back; press another of its
+  keys and it comes back in that regime (the dark key fades back in).
+- FLOOD, STILL and HUSH glow, and light up while you hold them.
+
+Pressing a tap's key also selects it. The keys set FLOW to those four places; KNOB 1 on HOME or SEQ goes anywhere in between.
 
 ## HOME: the taps
 

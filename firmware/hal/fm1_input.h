@@ -38,7 +38,8 @@
  * every frame (~910 Hz, no flicker) at the start of the column's next tick, riding on the 595 shift of
  * the next column (its outputs change only at the latch, so the pulse stays on column p and the key
  * read before it is unchanged). fm1_led_dim[col]: the glow (landmarks, notes under tiles), FM1_GLOW_NS
- * (~1/24 of a lit LED); fm1_led_bg[col]: the backlight (menu LIGHTS), fm1_led_bg_ns, shorter. TIMER4
+ * (~1/24 of a lit LED); fm1_led_bg[col]: the backlight (menu LIGHTS), fm1_led_bg_ns, shorter; fm1_led_dim2/3:
+ * two fainter steps (FM1_DIM2_NS, FM1_DIM3_NS). TIMER4
  * times the pulses bit by bit; only a pulse longer than the whole shift waits for the rest. An LED in
  * several layers takes the brightest. fm1_led_key/btn helpers address them by id.
  */
@@ -105,6 +106,13 @@ static uint8_t fm1_led[FM1_NCOL];
 #endif
 #define FM1__NS_T(ns) (((uint32_t)(ns) * FM1_TICKS_PER_US + 500u) / 1000u)   /* ns -> TIMER4 ticks */
 static uint8_t fm1_led_dim[FM1_NCOL];   /* same layout as fm1_led: the glow */
+#ifndef FM1_DIM2_NS
+#define FM1_DIM2_NS 1700u        /* two fainter layers (CLEPSYDRA: a key's brightness in four steps) */
+#endif
+#ifndef FM1_DIM3_NS
+#define FM1_DIM3_NS 700u
+#endif
+static uint8_t fm1_led_dim2[FM1_NCOL], fm1_led_dim3[FM1_NCOL];
 static uint8_t fm1_led_bg[FM1_NCOL];    /* same layout: the backlight (labels readable in the dark) */
 static volatile uint16_t fm1_led_bg_ns; /* the backlight pulse a frame (ns), 0 = off (menu LIGHTS) */
 
@@ -291,19 +299,23 @@ static void fm1_input_tick(void)
 {
     uint32_t p = fm1__tick_col, n = p + 1u == FM1_NCOL ? 0u : p + 1u, i;
     uint32_t w = 0xFFFFu ^ (1u << n) ^ (n < 2u ? 1u << (11u + n) : 0u);
-    uint32_t lit = fm1_led[p], a = fm1_led_dim[p] & ~lit, b = fm1_led_bg[p] & ~lit & ~a;
+    uint32_t lit = fm1_led[p], a = fm1_led_dim[p] & ~lit, b = fm1_led_bg[p] & ~lit;
+    uint32_t c = fm1_led_dim2[p] & ~lit, e = fm1_led_dim3[p] & ~lit;   /* (an LED in several: the longest wins) */
     uint32_t ta = a ? FM1__NS_T(FM1_GLOW_NS) : 0u, tb = b ? FM1__NS_T(fm1_led_bg_ns) : 0u;
+    uint32_t tc = c ? FM1__NS_T(FM1_DIM2_NS) : 0u, te = e ? FM1__NS_T(FM1_DIM3_NS) : 0u;
     uint32_t tmax = ta > tb ? ta : tb;
+    if (tc > tmax) tmax = tc;
+    if (te > tmax) tmax = te;
     fm1__led_lines(0);
     fm1_in.raw[p] = (uint8_t)fm1__rows();          /* column p has been latched one tick (the lines dark) */
     if (tmax) {
-        uint32_t t0 = fm1_ticks(), cur = lit | a | (tb ? b : 0u), on, d;
+        uint32_t t0 = fm1_ticks(), cur = lit | (ta ? a : 0u) | (tb ? b : 0u) | (tc ? c : 0u) | (te ? e : 0u), on, d;
         fm1__led_lines(cur);                       /* (the 595 still drives column p) */
         for (i = 0; i < 16u || cur; i++) {         /* the shift; then wait if the pulse is longer */
             if (i < 16u)
                 fm1__sr_bit(w, i);
             d = fm1_ticks() - t0;
-            on = d < tmax ? lit | (d < ta ? a : 0u) | (d < tb ? b : 0u) : 0u;
+            on = d < tmax ? lit | (d < ta ? a : 0u) | (d < tb ? b : 0u) | (d < tc ? c : 0u) | (d < te ? e : 0u) : 0u;
             if (on != cur) {
                 fm1__led_lines(on);
                 cur = on;

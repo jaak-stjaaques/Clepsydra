@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.1
+
+- The key lights: each tap's four keys fade from left to right (STEADY brightest, CHAOS faintest), so every tap is
+  easy to find with everything muted. A muted tap's key goes dark; the tap's key lights up at every drop.
+  (Two fainter LED steps in the FM-1's key scan, `fm1_input.h`.)
+
 ## 0.1
 
 The first CLEPSYDRA: six dripping taps, each a drum.

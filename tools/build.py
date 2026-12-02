@@ -63,7 +63,7 @@ SCREEN_NAME = "CLEPSYDRA"           # the update loader's screen (FM-1, ldr_scre
 SCREEN_COLOUR = 0x665C              # the water, #62CAE0
 FM1_PRODUCT = "FM-1_734118"         # CLEPSYDRA keeps this identity across releases
 PRODUCT = FM1_PRODUCT
-VERSION = "0.1"                     # APP_VER (a release build: --release X.Y)
+VERSION = "0.1.1"                    # APP_VER (a release build: --release X.Y)
 
 
 def toolchain():

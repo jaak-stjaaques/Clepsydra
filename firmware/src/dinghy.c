@@ -1127,6 +1127,9 @@ static void app_main(void)
     clock_set_sync(set.sync_int);
     presets_init();
     preset_load(0);
+#if !BOARD_SMK37 && !defined(DINGHY_HOST)
+    fm1_led_bg_ns = 9000;                       /* the keys' brightest dim step (fm1_led_key_level 4) */
+#endif
     water_publish();
 
     draw_boot_logo();
@@ -1301,16 +1304,19 @@ static void app_main(void)
         for (uint32_t k = 0; k < TAPS; k++)
             if (off_at[k] && (int32_t)(now - off_at[k]) >= 0) { midi_send(0x80u | midi_out_ch(), off_note[k], 0); off_at[k] = 0; }
 
-        /* ---- LEDs: each tap's regime key glows, and lights up as it drips; muted taps are dark */
+        /* ---- LEDs: the keys of each tap fade from left to right (STEADY brightest .. CHAOS faintest), so every
+         * tap's four keys are easy to find. The tap's own key lights up as it drips (stopped: it stays lit);
+         * muted, that key goes dark, so you see which one it was. The three held keys glow; lit while held. */
         for (uint32_t k = 0; k < 24u; k++) {
-            uint32_t tp = k / 4u;
+            uint32_t tp = k / 4u, rg = k % 4u;
             tap_t *t = &pat.tap[tp];
-            uint8_t mine = regime_of(t->flow) == k % 4u && !t->mute;
-            uint8_t lit = mine && (int32_t)(flash_until[tp] - now) > 0 && tap_live[tp];
-            fm1_led_key(KEY_LED(k), lit || (keys >> k & 1u));
-            fm1_led_key_glow(KEY_LED(k), mine);
+            uint8_t mine = regime_of(t->flow) == rg;
+            uint8_t lit = (keys >> k & 1u) ||
+                          (mine && !t->mute && (!dr_running || ((int32_t)(flash_until[tp] - now) > 0 && tap_live[tp])));
+            fm1_led_key(KEY_LED(k), lit);
+            fm1_led_key_level(KEY_LED(k), mine && t->mute ? 0u : 4u - rg);
         }
-        for (uint32_t k = 24u; k < 27u; k++) { fm1_led_key(KEY_LED(k), keys >> k & 1u); fm1_led_key_glow(KEY_LED(k), 1); }
+        for (uint32_t k = 24u; k < 27u; k++) { fm1_led_key(KEY_LED(k), keys >> k & 1u); fm1_led_key_level(KEY_LED(k), 3u); }
         static uint32_t beat_seen, beat_t, shake_t, nudge_t;
         if (clk_ui_beat != beat_seen) { beat_seen = clk_ui_beat; beat_t = now; }
         if (b & (1u << BTN_SEL)) shake_t = now;

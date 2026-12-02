@@ -55,6 +55,7 @@ enum { ENC_SELECT = 0, ENC_ALGORITHM = 1, ENC_KNOB1 = 2, ENC_KNOB2 = 3, ENC_KNOB
 #if BOARD_SMK37
 #include "smk_input.h"                          /* keys with velocity, buttons, 8 encoders, LEDs, pads, faders, wheels */
 static void fm1_led_key_glow(uint32_t id, int on) { (void)id; (void)on; }   /* (no key LEDs: the pads glow) */
+static void fm1_led_key_level(uint32_t id, uint32_t level) { (void)id; (void)level; }
 #else
 #define FM1_SETTLE_US 100u                      /* the boot scan (OCT- for the rescue): 10 us read no key on an FM-1, the tick waits 100 too */
 #include "fm1_input.h"
@@ -66,6 +67,21 @@ static void fm1_led_key_glow(uint32_t id, int on)   /* as fm1_led_key, the dim l
             if (FM1_KEYMAP[r][p] == (int8_t)id) {
                 if (on) fm1_led_dim[p] |= (uint8_t)(1u << r);
                 else fm1_led_dim[p] &= (uint8_t)~(1u << r);
+            }
+}
+/* a dim LED in four steps (0 off .. 4): 4 the backlight layer (set fm1_led_bg_ns, ~9 us), 3 the glow (4 us),
+ * 2 and 1 the fainter layers (1.7 us, 0.7 us): about even steps to the eye (it is logarithmic) */
+static void fm1_led_key_level(uint32_t id, uint32_t level)
+{
+    uint32_t p, r;
+    for (p = 0; p < FM1_NCOL; p++)
+        for (r = 1; r < 5u; r++)
+            if (FM1_KEYMAP[r][p] == (int8_t)id) {
+                uint8_t bit = (uint8_t)(1u << r);
+                fm1_led_bg[p] = (uint8_t)(level == 4u ? fm1_led_bg[p] | bit : fm1_led_bg[p] & ~bit);
+                fm1_led_dim[p] = (uint8_t)(level == 3u ? fm1_led_dim[p] | bit : fm1_led_dim[p] & ~bit);
+                fm1_led_dim2[p] = (uint8_t)(level == 2u ? fm1_led_dim2[p] | bit : fm1_led_dim2[p] & ~bit);
+                fm1_led_dim3[p] = (uint8_t)(level == 1u ? fm1_led_dim3[p] | bit : fm1_led_dim3[p] & ~bit);
             }
 }
 #endif
