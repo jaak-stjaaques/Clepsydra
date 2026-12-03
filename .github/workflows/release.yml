@@ -61,10 +61,12 @@ jobs:
           ls -l build/clepsydra-"$V"*.fwsc
           (cd build && sha256sum clepsydra-"$V"*.fwsc > SHA256SUMS)
 
-      - name: The latest build on the branch `build` (main only; the FM-1 package, replaced each time)
+      - name: The latest build on the branch `build` (main only; the FM-1 package named with its version, replaced each time)
         if: github.ref == 'refs/heads/main'
         run: |
-          mkdir -p latest && cp build/clepsydra.fwsc latest/
+          VER=$(python3 -c "import re; print(re.search(r'^VERSION = \"([^\"]+)\"', open('tools/build.py').read(), re.M)[1])")
+          sh build.sh --release "$VER"
+          mkdir -p latest && cp build/clepsydra-"$VER".fwsc latest/
           cd latest
           git init -q -b build
           git -c user.name=github-actions -c user.email=github-actions@users.noreply.github.com add .

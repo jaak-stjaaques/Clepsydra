@@ -50,7 +50,8 @@ yet been installed on a physical FM‑1**.
 CLEPSYDRA builds like [Dinghy](https://github.com/zvenson/dinghy), the platform it is written on: Python 3 with
 Pillow, the JieLi toolchain (`tools/get_toolchain.sh`) and three files of the JieLi AC79 SDK, then `sh build.sh`
 (macOS: through Docker). `sh tests/run_host.sh` runs CLEPSYDRA on your computer: the screens as PNG, the sound as WAV.
-Every push to `main` builds the package on GitHub and leaves it on the `build` branch.
+Every push to `main` builds the package on GitHub and leaves it on the `build` branch, named with its version
+(`clepsydra-0.1.1.fwsc`).
 
 ## Credits
 
