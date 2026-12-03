@@ -54,7 +54,10 @@ Every push to `main` builds the package on GitHub and leaves it on the `build` b
 
 ## Credits
 
-CLEPSYDRA is written on [Dinghy](https://github.com/zvenson/dinghy) by zvenson (its platform, MIDI clock sync, MIDI,
+CLEPSYDRA is by [jaak-stjaaques](https://github.com/jaak-stjaaques), who asked for it and shaped it, and was written
+with Claude (Anthropic).
+
+It is written on [Dinghy](https://github.com/zvenson/dinghy) by zvenson (its platform, MIDI clock sync, MIDI,
 mirror and backup kit), which carries the [Felucca](https://github.com/hugelton/Felucca) and
 [SLOOP](https://github.com/isod89/sloop-fm1) platform work. The delay, the hall and the look of the pages come from
 [LOOPHEADS](https://github.com/jaak-stjaaques/LOOPHEADS-public), [BUOY](https://github.com/jaak-stjaaques/BUOY) and
