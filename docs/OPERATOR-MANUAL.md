@@ -267,6 +267,6 @@ PRESETS loads a kit (also by MIDI program change). **SAVE** keeps the whole kit 
 
 ## Safety
 
-CLEPSYDRA has only been tested on a computer (`tests/run_host.sh`). Keep a firmware you trust ready to flash back. If
+Tested on a real FM‑1, but use at your own risk. Keep a firmware you trust ready to flash back. If
 it ever crashes during start-up twice, the FM‑1 starts in the USB rescue by itself; you can force it by holding
 **OCT−** while you switch on.
