@@ -10,8 +10,7 @@
 </p>
 
 > [!WARNING]
-> **Not tested on a real FM‑1 yet.** CLEPSYDRA has only been tested on a computer. Install it on your FM‑1 at your own
-> risk, and keep the stock firmware or another firmware ready to flash back.
+> Tested on a real FM‑1, but use at your own risk.
 
 CLEPSYDRA is a **drum machine** for the **M‑VAVE FM‑1**, made of **six dripping taps**. A clepsydra is a water clock:
 the Greeks kept time by the drops. Here every tap is a drum, and it drips by the **dripping faucet of chaos physics**
